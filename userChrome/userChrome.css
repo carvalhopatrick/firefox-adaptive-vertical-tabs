@@ -84,10 +84,20 @@
   /* Collapsed (not hovered) tab strip cleanup */
   :root[titlepreface*="\200B\2063"]
     #sidebar-container:not(:hover)
-    :is(.tab-label-container, .tab-close-button),
+    :is(
+      .tab-label-container,
+      .tab-close-button,
+      #tabs-newtab-button .toolbarbutton-text,
+      #vertical-tabs-newtab-button .toolbarbutton-text
+    ),
   :root[titlepreface*="\200B\2063"]:not(:has(#sidebar-container))
     :is(#sidebar-main, sidebar-main):not(:hover)
-    :is(.tab-label-container, .tab-close-button) {
+    :is(
+      .tab-label-container,
+      .tab-close-button,
+      #tabs-newtab-button .toolbarbutton-text,
+      #vertical-tabs-newtab-button .toolbarbutton-text
+    ) {
     display: none !important;
   }
 
