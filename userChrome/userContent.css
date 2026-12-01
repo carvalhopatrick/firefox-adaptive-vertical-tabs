@@ -1,4 +1,4 @@
-/* BEGIN firefox-auto-vertical-tab */
+/* BEGIN firefox-adaptive-vertical-tabs */
 /*
  * Detection marker for the extension popup. Firefox loads userContent.css under
  * the same toolkit.legacyUserProfileCustomizations.stylesheets pref as
@@ -6,8 +6,8 @@
  * stylesheets are actually active. Scoped to extension pages only.
  */
 @-moz-document url-prefix("moz-extension://") {
-  :root[data-avt-extension="firefox-auto-vertical-tab"] {
+  :root[data-avt-extension="firefox-adaptive-vertical-tabs"] {
     --avt-userchrome-installed: 1 !important;
   }
 }
-/* END firefox-auto-vertical-tab */
+/* END firefox-adaptive-vertical-tabs */

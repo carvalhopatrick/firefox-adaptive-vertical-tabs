@@ -1,8 +1,8 @@
 {
-  "name": "firefox-auto-vertical-tab",
-  "description": "Web extension that automatically toggle vertical tab based on window width",
+  "name": "firefox-adaptive-vertical-tabs",
+  "description": "Automatically collapse or switch vertical/horizontal tabs when your window narrows",
   "private": true,
-  "version": "1.2.1",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "wxt -b firefox",

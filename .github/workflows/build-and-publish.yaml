@@ -10,14 +10,14 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     concurrency:
-      group: "firefox-auto-vertical-tab"
+      group: "firefox-adaptive-vertical-tabs"
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.17.1
+          node-version: 26.13.1
           cache: "npm"
 
       - name: Install dependencies

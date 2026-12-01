@@ -2,6 +2,7 @@ import { browser, defineBackground, storage, StorageItemKey } from "#imports";
 import { ConfigMessageType } from "@/types/message";
 import { CompactModeType, StorageType } from "@/types/storage";
 import { STORAGE_DEFAULT } from "@/utils/storage_defaults";
+import type { Browser } from "wxt/browser";
 
 export default defineBackground({
   // Set manifest options
@@ -145,7 +146,7 @@ export default defineBackground({
     };
 
     const updateGeometrySnapshot = (
-      allWindows: Awaited<ReturnType<typeof browser.windows.getAll>>,
+      allWindows: Browser.windows.Window[],
     ): boolean => {
       let changed = false;
       const seenIds = new Set<number>();
@@ -173,7 +174,7 @@ export default defineBackground({
     };
 
     const getGlobalEligibleWindows = async (
-      allWindows: Awaited<ReturnType<typeof browser.windows.getAll>>,
+      allWindows: Browser.windows.Window[],
     ) => {
       if (config.checkAllWindows) {
         return allWindows.filter(isEligibleNormalWindow);

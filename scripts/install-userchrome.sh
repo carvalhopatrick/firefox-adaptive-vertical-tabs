@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Installs, updates, or uninstalls the firefox-auto-vertical-tab userChrome.css and
+# Installs, updates, or uninstalls the firefox-adaptive-vertical-tabs userChrome.css and
 # userContent.css rules into one or more Firefox profile directories (Linux/macOS).
 # Linux counterpart of install-userchrome.ps1.
 #
@@ -22,7 +22,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SNIPPET_DIR="$(dirname "$SCRIPT_DIR")/userChrome"
 FILE_NAMES=("userChrome.css" "userContent.css")
-BEGIN_RE='/\*[[:space:]]*BEGIN firefox-auto-vertical-tab[[:space:]]*\*/'
+BEGIN_RE='/\*[[:space:]]*BEGIN firefox-adaptive-vertical-tabs[[:space:]]*\*/'
 
 PROFILE_PATH=""
 UNINSTALL=0
@@ -194,9 +194,9 @@ uninstall_block() {
 
   local cleaned
   cleaned="$(awk '
-    /\/\*[ \t]*BEGIN firefox-auto-vertical-tab[ \t]*\*\// { skip = 1 }
+    /\/\*[ \t]*BEGIN firefox-adaptive-vertical-tabs[ \t]*\*\// { skip = 1 }
     !skip { print }
-    /\/\*[ \t]*END firefox-auto-vertical-tab[ \t]*\*\// { skip = 0 }
+    /\/\*[ \t]*END firefox-adaptive-vertical-tabs[ \t]*\*\// { skip = 0 }
   ' "$file")"
 
   if [ -z "$(trim "$cleaned")" ]; then
@@ -217,7 +217,7 @@ install_block() {
     if has_block "$file"; then
       local updated
       updated="$(awk -v snip="$snippet" '
-        /\/\*[ \t]*BEGIN firefox-auto-vertical-tab[ \t]*\*\// {
+        /\/\*[ \t]*BEGIN firefox-adaptive-vertical-tabs[ \t]*\*\// {
           if (!done) {
             while ((getline l < snip) > 0) print l
             close(snip)
@@ -226,22 +226,22 @@ install_block() {
           skip = 1
         }
         !skip { print }
-        /\/\*[ \t]*END firefox-auto-vertical-tab[ \t]*\*\// { skip = 0 }
+        /\/\*[ \t]*END firefox-adaptive-vertical-tabs[ \t]*\*\// { skip = 0 }
       ' "$file")"
       write_file "$file" "$updated"
-      echo "Updated firefox-auto-vertical-tab rules in '$file'."
+      echo "Updated firefox-adaptive-vertical-tabs rules in '$file'."
     elif is_blank "$file"; then
       write_file "$file" "$content"
-      echo "Installed firefox-auto-vertical-tab rules into '$file'."
+      echo "Installed firefox-adaptive-vertical-tabs rules into '$file'."
     else
       local existing
       existing="$(cat "$file")"
       write_file "$file" "$existing"$'\n\n'"$content"
-      echo "Appended firefox-auto-vertical-tab rules to '$file'."
+      echo "Appended firefox-adaptive-vertical-tabs rules to '$file'."
     fi
   else
     write_file "$file" "$content"
-    echo "Created '$file' with firefox-auto-vertical-tab rules."
+    echo "Created '$file' with firefox-adaptive-vertical-tabs rules."
   fi
 }
 

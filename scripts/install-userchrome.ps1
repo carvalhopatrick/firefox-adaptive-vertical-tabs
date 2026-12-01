@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Installs, updates, or uninstalls the firefox-auto-vertical-tab userChrome.css and
+Installs, updates, or uninstalls the firefox-adaptive-vertical-tabs userChrome.css and
 userContent.css rules into one or more Firefox profile directories.
 
 .PARAMETER ProfilePath
@@ -8,7 +8,7 @@ Optional path to a specific Firefox profile directory. When omitted, the script
 reads %APPDATA%\Mozilla\Firefox\profiles.ini to find the default profile(s).
 
 .PARAMETER Uninstall
-Removes the managed firefox-auto-vertical-tab CSS blocks from userChrome.css and
+Removes the managed firefox-adaptive-vertical-tabs CSS blocks from userChrome.css and
 userContent.css without touching any other custom CSS rules.
 #>
 [CmdletBinding()]
@@ -23,7 +23,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$BlockPattern = '(?s)/\*\s*BEGIN firefox-auto-vertical-tab\s*\*/.*?/\*\s*END firefox-auto-vertical-tab\s*\*/\r?\n?'
+$BlockPattern = '(?s)/\*\s*BEGIN firefox-adaptive-vertical-tabs\s*\*/.*?/\*\s*END firefox-adaptive-vertical-tabs\s*\*/\r?\n?'
 $Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
 function Resolve-FirefoxProfilePath {
@@ -222,18 +222,18 @@ function Install-ManagedBlock {
                 { param($match) $SnippetContent + "`n" }
             )
             [System.IO.File]::WriteAllText($File, $updated, $Utf8NoBom)
-            Write-Host "Updated firefox-auto-vertical-tab rules in '$File'."
+            Write-Host "Updated firefox-adaptive-vertical-tabs rules in '$File'."
         } elseif ([string]::IsNullOrWhiteSpace($existing)) {
             [System.IO.File]::WriteAllText($File, ($SnippetContent + "`n"), $Utf8NoBom)
-            Write-Host "Installed firefox-auto-vertical-tab rules into '$File'."
+            Write-Host "Installed firefox-adaptive-vertical-tabs rules into '$File'."
         } else {
             $updated = $existing.TrimEnd("`r", "`n") + "`n`n" + $SnippetContent + "`n"
             [System.IO.File]::WriteAllText($File, $updated, $Utf8NoBom)
-            Write-Host "Appended firefox-auto-vertical-tab rules to '$File'."
+            Write-Host "Appended firefox-adaptive-vertical-tabs rules to '$File'."
         }
     } else {
         [System.IO.File]::WriteAllText($File, ($SnippetContent + "`n"), $Utf8NoBom)
-        Write-Host "Created '$File' with firefox-auto-vertical-tab rules."
+        Write-Host "Created '$File' with firefox-adaptive-vertical-tabs rules."
     }
 }
 

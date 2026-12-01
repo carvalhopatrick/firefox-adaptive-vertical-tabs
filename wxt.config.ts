@@ -6,15 +6,19 @@ export default defineConfig({
   imports: false,
   srcDir: "src",
   manifest: {
-    name: "Auto Toggle Vertical Tab",
+    name: "Adaptive Vertical Tabs",
     description:
-      "Automatically toggle vertical tab based on the width of currently focused window.",
+      "Automatically collapse or switch vertical/horizontal tabs when your window narrows",
     permissions: ["browserSettings", "storage"],
-    homepage_url: "https://github.com/carvalhopatrick/firefox-auto-vertical-tab",
+    homepage_url:
+      "https://github.com/carvalhopatrick/firefox-adaptive-vertical-tabs",
     browser_specific_settings: {
       gecko: {
-        id: "{b7eef7b5-1504-4fe1-a48b-3d08859a7761}",
+        id: "{594e533c-bd7d-4192-9803-8d1ff7639354}",
         strict_min_version: "142.0",
+        data_collection_permissions: {
+          required: ["none"],
+        },
       },
     },
   },

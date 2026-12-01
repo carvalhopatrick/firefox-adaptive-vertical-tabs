@@ -1,5 +1,5 @@
-/* BEGIN firefox-auto-vertical-tab */
-/* Companion rules for firefox-auto-vertical-tab:
+/* BEGIN firefox-adaptive-vertical-tabs */
+/* Companion rules for firefox-adaptive-vertical-tabs:
  * 1) Horizontal Tabs mode (\2063\200B): hide Firefox's revamped sidebar and any
  *    open sidebar panel when horizontal tabs are active.
  * 2) Expand on Hover mode (\200B\2063): collapse vertical tabs to a compact
@@ -144,4 +144,4 @@
     box-shadow: -4px 0 14px rgba(0, 0, 0, 0.28) !important;
   }
 }
-/* END firefox-auto-vertical-tab */
+/* END firefox-adaptive-vertical-tabs */

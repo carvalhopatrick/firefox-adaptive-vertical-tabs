@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const INSTALL_COMMAND = ".\\scripts\\install-userchrome.ps1";
 const SETUP_URL =
-  "https://github.com/carvalhopatrick/firefox-auto-vertical-tab#setup";
+  "https://github.com/carvalhopatrick/firefox-adaptive-vertical-tabs#setup";
 
 function SetupWarning() {
   const [copied, setCopied] = useState(false);

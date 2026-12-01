@@ -227,7 +227,7 @@ function App() {
     <div className="popup">
       <header className="header">
         <div className="title-group">
-          <h1 className="title">Auto Vertical Tabs</h1>
+          <h1 className="title">Adaptive Vertical Tabs</h1>
           {!isUnsupported && (
             <span className="status-pill">
               <span className={`status-dot ${enabled ? "is-active" : ""}`} />
@@ -250,7 +250,7 @@ function App() {
       <footer className="footer">
         <a
           className="footer-link"
-          href="https://github.com/regunakyle/firefox-auto-vertical-tab"
+          href="https://github.com/carvalhopatrick/firefox-adaptive-vertical-tabs"
           target="_blank"
           rel="noreferrer"
         >

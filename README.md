@@ -1,16 +1,12 @@
-# Firefox Auto Vertical Tab Toggle
+# Adaptive Vertical Tabs
 
-<video src="https://github.com/user-attachments/assets/cc06ef4b-3996-448d-827a-85216857767d"  controls></video>
-
-This is a Firefox ONLY extension built with [WXT](https://wxt.dev/).
-
-Requires Firefox 142 or newer.
-
-This extension does not collect any data nor send any data to any server.
+- This is a Firefox only extension, built with [WXT](https://wxt.dev/).
+- Requires Firefox 142 or newer.
+- This extension does not collect any data nor send any data to any server.
 
 ## Logic
 
-Every 0.1 second, check open normal Firefox windows (ignoring minimized windows and popups). By default, windows with width `<=` threshold (`1080px`) trigger **Compact Mode** (and `Reverse Behavior` flips it to `>` threshold):
+The extension keeps checking the width of open Firefox windows (ignoring minimized windows and popups). By default, windows with width `<=` threshold (`1080px`) trigger **Compact Mode** (and `Reverse Behavior` flips it to `>` threshold):
 
 - **Compact Mode: Horizontal Tabs (default)** — switches Firefox to horizontal tabs when the compact condition is met (checked via **Window Scope: Any Open** or **Focused Only**), and back to vertical tabs otherwise.
 - **Compact Mode: Expand on Hover** — keeps vertical tabs enabled and collapses `#sidebar-main` to a compact icon strip that floats open on mouse hover:
@@ -70,25 +66,14 @@ To stay responsive with minimal overhead and zero host permissions, the backgrou
 
 Please leave a comment in [Bugzilla #1762975](https://bugzilla.mozilla.org/show_bug.cgi?id=1762975) to nudge Mozilla to implement `windows.onBoundsChanged`. In the meantime, please also upvote this [per-window vertical tab setting feature request](https://connect.mozilla.org/t5/ideas/vertical-tabs-per-window/idi-p/94064).
 
-## Build
-
-### Environment
-
-- Fedora 42 KDE
-- Firefox Developer Edition (142.0b5)
-- Node.js 22.17.1
-
-### Instructions
+## Build Instructions
 
 ```bash
 npm install
 npm run zip
 ```
 
-## TODO
-
-- Write Playwright tests
-
 ## Attribution
 
-The app icon (created by Smashicons) is downloaded from [flaticon.com](https://www.flaticon.com/free-icon/network_660484) for free.
+- The extension icon (created by Magnific) is downloaded from [flaticon.com](https://www.flaticon.com/free-icons/tabs) for free.
+- Original project forked from [regunakyle](https://github.com/regunakyle/firefox-auto-vertical-tab/tree/master). Go give him a star!
