@@ -68,10 +68,24 @@ Please leave a comment in [Bugzilla #1762975](https://bugzilla.mozilla.org/show_
 
 ## Build Instructions
 
-```bash
-npm install
-npm run zip
-```
+### Environment & Requirements
+
+- **Operating System:** Windows, macOS, or Linux (built and tested on Windows 11)
+- **Node.js:** `v26.13.1` (or newer) — install from [nodejs.org](https://nodejs.org/)
+- **npm:** `11.20.0` (bundled with Node.js)
+
+### Build Steps
+
+1. Extract the source archive and open a terminal in the project root directory.
+2. Install exact dependencies from `package-lock.json`:
+   ```bash
+   npm ci
+   ```
+3. Build and package the Firefox extension:
+   ```bash
+   npm run zip
+   ```
+4. The resulting extension archive will be generated in `.output/` as `firefox-adaptive-vertical-tabs-2.0.0-firefox.zip` (alongside the source archive `firefox-adaptive-vertical-tabs-2.0.0-sources.zip`).
 
 ## Attribution
 
