@@ -1,8 +1,19 @@
 # Adaptive Vertical Tabs
 
-- This is a Firefox only extension, built with [WXT](https://wxt.dev/).
-- Requires Firefox 142 or newer.
-- This extension does not collect any data nor send any data to any server.
+Adaptive Vertical Tabs automatically adjusts Firefox's tab layout based on your window width, giving you more horizontal screen space in split-screen or narrow windows and full vertical tabs when you have room.
+
+Install it via [Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/adaptive-vertical-tabs/)
+
+- This is a Firefox only extension
+- Requires Firefox 142 or newer
+- This extension does not collect any data nor send any data to any server
+
+## Features
+
+- **Adaptive Horizontal/Vertical Tabs Mode:** Automatically switches to horizontal tabs when a window narrows below your width threshold (default: 1080px), and switches back to vertical tabs when widened. Supports Any Open or Focused Only window scope.
+- **Adaptive Vertical, Expand on Hover Mode:** Keeps vertical tabs enabled and collapses the sidebar to a compact icon strip that floats open on mouse hover. Supports Per Window (default) or All Windows scope.
+- **Hide Sidebar in Horizontal Mode:** Optionally hides Firefox's sidebar while horizontal tabs are active.
+- **Customizable:** Configure your width threshold, compact mode, window scope, and reverse behavior directly from the extension popup.
 
 ## Logic
 
