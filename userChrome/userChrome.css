@@ -87,6 +87,8 @@
     :is(
       .tab-label-container,
       .tab-close-button,
+      .tab-audio-button,
+      .tab-icon-overlay,
       #tabs-newtab-button .toolbarbutton-text,
       #vertical-tabs-newtab-button .toolbarbutton-text
     ),
@@ -95,6 +97,8 @@
     :is(
       .tab-label-container,
       .tab-close-button,
+      .tab-audio-button,
+      .tab-icon-overlay,
       #tabs-newtab-button .toolbarbutton-text,
       #vertical-tabs-newtab-button .toolbarbutton-text
     ) {

@@ -21,7 +21,12 @@ function SetupWarning() {
 
   return (
     <div className="warning-banner" role="alert">
-      <strong>Companion stylesheet not detected</strong>
+      <div className="warning-header">
+        <strong>Companion stylesheet not detected</strong>
+        <a href={SETUP_URL} target="_blank" rel="noreferrer">
+          Setup instructions
+        </a>
+      </div>
       <span className="warning-text">
         Hide Sidebar and Expand on Hover need it. Install it, enable{" "}
         <code>toolkit.legacyUserProfileCustomizations.stylesheets</code> in{" "}
@@ -33,9 +38,6 @@ function SetupWarning() {
           {copied ? "Copied!" : "Copy"}
         </button>
       </div>
-      <a href={SETUP_URL} target="_blank" rel="noreferrer">
-        Setup instructions
-      </a>
     </div>
   );
 }

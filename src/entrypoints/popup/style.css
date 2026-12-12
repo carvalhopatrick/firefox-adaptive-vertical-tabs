@@ -64,9 +64,15 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 480px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
-  width: 384px;
+  width: 100%;
   background-color: var(--bg);
   color: var(--text);
 }
