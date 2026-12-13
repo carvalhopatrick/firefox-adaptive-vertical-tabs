@@ -2,7 +2,7 @@
   "name": "firefox-adaptive-vertical-tabs",
   "description": "Automatically collapse or switch vertical/horizontal tabs when your window narrows",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.2",
   "type": "module",
   "scripts": {
     "dev": "wxt -b firefox",
@@ -10,7 +10,7 @@
     "zip": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
-    "submit": "wxt submit --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip",
+    "submit": "publish-extension --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip",
     "lint": "eslint --fix",
     "format": "prettier --write ."
   },
