@@ -388,7 +388,7 @@
 
 .logo {
   height: 13px;
-  width: 13px;
+  width: auto;
   opacity: 0.78;
   transition: opacity 150ms ease;
 }

@@ -1,6 +1,6 @@
 import { browser, storage } from "#imports";
 import githubLogo from "@/assets/github-mark-white.svg";
-import wxtLogo from "@/assets/wxt.svg";
+import kofiLogo from "@/assets/kofi_symbol.png";
 import CompactModeToggle from "@/components/compact-mode-toggle";
 import EnabledToggle from "@/components/enabled-toggle";
 import HideSidebarToggle from "@/components/hide-sidebar-toggle";
@@ -263,12 +263,12 @@ function App() {
         </a>
         <a
           className="footer-link"
-          href="https://wxt.dev"
+          href="https://ko-fi.com/C8Q22CCME3"
           target="_blank"
           rel="noreferrer"
         >
-          <img src={wxtLogo} className="logo" alt="WXT" />
-          <span>Built with WXT</span>
+          <img src={kofiLogo} className="logo" alt="Ko-fi" />
+          <span>Buy me a coffee</span>
         </a>
       </footer>
     </div>
